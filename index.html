@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Adaptep - Tienda Tecnológica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <!-- Header con Navegación -->
+    <header>
+        <nav class="navegacion">
+            <div class="contenedor-nav">
+                <div class="logo">
+                    <h1>Technology Adaptep</h1>
+                </div>
+                <ul class="menu">
+                    <li><a href="#inicio" class="link-menu activo">Inicio</a></li>
+                    <li><a href="#productos" class="link-menu">Productos</a></li>
+                    <li><a href="#agregar" class="link-menu">Añadir Producto</a></li>
+                    <li><a href="#carrito" class="link-menu">Carrito <span id="cantidad-carrito">0</span></a></li>
+                </ul>
+                <button id="boton-login" class="boton-login">Iniciar Sesión</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal de Login -->
+    <div id="modal-login" class="modal">
+        <div class="contenido-modal">
+            <span class="cerrar-modal">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="formulario-login">
+                <div class="grupo-input">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" placeholder="Ingresa tu usuario" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="correo">Correo Electrónico</label>
+                    <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" placeholder="********" required>
+                </div>
+                <button type="submit" class="boton-primario">Entrar</button>
+                <button type="button" class="boton-google" disabled>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%234285F4' d='M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z'/%3E%3Cpath fill='%2334A853' d='M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z'/%3E%3Cpath fill='%23FBBC05' d='M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z'/%3E%3Cpath fill='%23EA4335' d='M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z'/%3E%3C/svg%3E" alt="Google">
+                    Conectar con Google (Próximamente)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="seccion activa">
+        <div class="banner-principal">
+            <div class="contenido-banner">
+                <h2>ENVÍO GRATIS</h2>
+                <p>En pedidos mayores a $99</p>
+            </div>
+            <div class="imagen-banner">
+                <div class="producto-destacado"></div>
+            </div>
+        </div>
+
+        <div class="categorias-destacadas">
+            <div class="categoria-card">
+                <div class="icono-categoria">💻</div>
+                <h3>Laptops</h3>
+                <p>Hasta 40% de descuento</p>
+                <button class="boton-secundario" onclick="navegarSeccion('productos', 'laptops')">Ver Ahora</button>
+            </div>
+            <div class="categoria-card">
+                <div class="icono-categoria">📱</div>
+                <h3>Smartphones</h3>
+                <p>Hasta 40% de descuento</p>
+                <button class="boton-secundario" onclick="navegarSeccion('productos', 'smartphones')">Ver Ahora</button>
+            </div>
+            <div class="categoria-card">
+                <div class="icono-categoria">🎧</div>
+                <h3>Accesorios</h3>
+                <p>Hasta 40% de descuento</p>
+                <button class="boton-secundario" onclick="navegarSeccion('productos', 'accesorios')">Ver Ahora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section id="productos" class="seccion">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Nuestros Productos</h2>
+            
+            <div class="filtros-productos">
+                <button class="filtro activo" data-categoria="todos">Todos</button>
+                <button class="filtro" data-categoria="laptops">Laptops</button>
+                <button class="filtro" data-categoria="smartphones">Smartphones</button>
+                <button class="filtro" data-categoria="accesorios">Accesorios</button>
+                <button class="filtro" data-categoria="tablets">Tablets</button>
+            </div>
+
+            <div id="lista-productos" class="grid-productos">
+                <!-- Los productos se cargarán dinámicamente desde productos.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Detalle Producto -->
+    <div id="modal-detalle" class="modal">
+        <div class="contenido-modal-grande">
+            <span class="cerrar-modal">&times;</span>
+            <div id="contenido-detalle-producto"></div>
+        </div>
+    </div>
+
+    <!-- Sección Añadir Producto -->
+    <section id="agregar" class="seccion">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Añadir Producto</h2>
+            <div class="formulario-container">
+                <form id="formulario-agregar-producto">
+                    <div class="grupo-input">
+                        <label for="nombre-producto">Nombre del Producto</label>
+                        <input type="text" id="nombre-producto" placeholder="Ej: Laptop HP Pavilion" required>
+                    </div>
+                    
+                    <div class="grupo-input">
+                        <label for="categoria-producto">Categoría</label>
+                        <select id="categoria-producto" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="laptops">Laptops</option>
+                            <option value="smartphones">Smartphones</option>
+                            <option value="accesorios">Accesorios</option>
+                            <option value="tablets">Tablets</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="precio-producto">Precio ($)</label>
+                        <input type="number" id="precio-producto" placeholder="999.99" step="0.01" required>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="descripcion-producto">Descripción</label>
+                        <textarea id="descripcion-producto" rows="4" placeholder="Describe las características del producto..." required></textarea>
+                    </div>
+
+                    <div class="grupo-input">
+                        <label for="imagen-url">URL de Imagen</label>
+                        <input type="url" id="imagen-url" placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+
+                    <button type="submit" class="boton-primario">Añadir Producto</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Carrito -->
+    <section id="carrito" class="seccion">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Mi Carrito</h2>
+            <div id="contenido-carrito" class="contenido-carrito">
+                <div class="carrito-vacio">
+                    <p>Tu carrito está vacío</p>
+                    <button class="boton-secundario" onclick="navegarSeccion('productos')">Ir a Productos</button>
+                </div>
+            </div>
+            <div id="resumen-carrito" class="resumen-carrito" style="display: none;">
+                <h3>Resumen del Pedido</h3>
+                <div class="linea-resumen">
+                    <span>Subtotal:</span>
+                    <span id="subtotal-carrito">$0.00</span>
+                </div>
+                <div class="linea-resumen">
+                    <span>Envío:</span>
+                    <span id="envio-carrito">Gratis</span>
+                </div>
+                <div class="linea-resumen total">
+                    <span>Total:</span>
+                    <span id="total-carrito">$0.00</span>
+                </div>
+                <button class="boton-primario" disabled>Comprar (Próximamente)</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contenedor">
+            <p>&copy; 2024 Technology Adaptep. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="./js/datos.js"></script>
+    <script src="./js/productos.js"></script>
+    <script src="./js/carrito.js"></script>
+    <script src="./js/navegacion.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
